@@ -2,5 +2,6 @@
   "newFileLocation": "folder",
   "newFileFolderPath": "source/_posts",
   "attachmentFolderPath": "source/images",
-  "promptDelete": false
+  "promptDelete": false,
+  "alwaysUpdateLinks": true
 }

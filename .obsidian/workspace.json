@@ -8,7 +8,49 @@
         "type": "tabs",
         "children": [
           {
-            "id": "9337e71a50418909",
+            "id": "a0063c70277e38c2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-基于cuda自制llama大模型推理框架.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-基于cuda自制llama大模型推理框架"
+            }
+          },
+          {
+            "id": "9b3d0ba58a1f0cf0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-注意力机制学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-注意力机制学习"
+            }
+          },
+          {
+            "id": "ae8b305d20599b01",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-注意力机制学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-注意力机制学习"
+            }
+          },
+          {
+            "id": "765ad6da9695784a",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -20,8 +62,163 @@
               "icon": "lucide-file",
               "title": "infra-基于vllm的my-vllm大模型推理框架二次优化"
             }
+          },
+          {
+            "id": "5f16ad0184cdb619",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-手敲my_nano_vllm复盘.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-手敲my_nano_vllm复盘"
+            }
+          },
+          {
+            "id": "88f02599f2853975",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-手敲my_nano_vllm复盘.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-手敲my_nano_vllm复盘"
+            }
+          },
+          {
+            "id": "e564eabd6bcb1afb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-vllm基础框架的系统性梳理（一张图版）.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-vllm基础框架的系统性梳理（一张图版）"
+            }
+          },
+          {
+            "id": "ec3cd1d06c46f201",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-量化基础知识梳理.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-量化基础知识梳理"
+            }
+          },
+          {
+            "id": "ab69131395771038",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-量化基础知识梳理.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-量化基础知识梳理"
+            }
+          },
+          {
+            "id": "abd4df99a9be90fa",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/infra-EP并行学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "infra-EP并行学习"
+            }
+          },
+          {
+            "id": "6666eef724d97284",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-内核学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-内核学习"
+            }
+          },
+          {
+            "id": "f7392c2fd66f74da",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-内核学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-内核学习"
+            }
+          },
+          {
+            "id": "5bc76907ac473615",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-内核学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-内核学习"
+            }
+          },
+          {
+            "id": "1ace6895b2c13feb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/linux-设备树进阶学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "linux-设备树进阶学习"
+            }
+          },
+          {
+            "id": "0f0ba4fdfef3092a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-设备驱动框架.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-设备驱动框架"
+            }
           }
-        ]
+        ],
+        "currentTab": 14
       }
     ],
     "direction": "vertical"
@@ -40,8 +237,10 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "byCreatedTime",
-                "autoReveal": false
+                "sortOrder": "byModifiedTime",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "文件列表"
@@ -78,8 +277,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 427.5,
-    "collapsed": true
+    "width": 298.16668701171875
   },
   "right": {
     "id": "c028cbc65eb73c5b",
@@ -157,13 +355,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/infra-基于vllm的my-vllm大模型推理框架二次优化.md",
+                "file": "source/_posts/Linux-设备驱动框架.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "infra-基于vllm的my-vllm大模型推理框架二次优化 的大纲"
+              "title": "大纲"
             }
           }
         ],
@@ -171,7 +369,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 381.5
+    "width": 389.1666259765625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -184,46 +382,53 @@
       "bases:新建数据库": false
     }
   },
-  "active": "9337e71a50418909",
+  "active": "0f0ba4fdfef3092a",
   "lastOpenFiles": [
-    "source/images/Pasted image 20260828204325.png",
-    "source/images/Pasted image 20260828204118.png",
-    "source/images/Pasted image 20260828202337.png",
-    "source/images/Pasted image 20260828202122.png",
-    "source/images/Pasted image 20260828201706.png",
-    "source/images/Pasted image 20260828201602.png",
-    "source/images/Pasted image 20260828201411.png",
-    "source/images/Pasted image 20260828200813.png",
-    "source/images/Pasted image 20260828200357.png",
-    "source/images/Pasted image 20260828195715.png",
-    "source/images/Pasted image 20260828195108.png",
-    "source/_posts/infra-基于cuda自制llama大模型推理框架.md",
-    "source/_posts/infra-基于vllm的my-vllm大模型推理框架二次优化.md",
+    "source/images/Pasted image 20261213110201.png",
+    "source/images/Pasted image 20261213104055.png",
+    "source/images/Pasted image 20261213103825.png",
+    "source/images/Pasted image 20261213103811.png",
+    "source/images/Pasted image 20261213103801.png",
+    "source/images/Pasted image 20261213101918.png",
+    "source/images/Pasted image 20261212210340.png",
+    "source/images/Pasted image 20261212205425.png",
+    "source/images/Pasted image 20261212205126.png",
+    "source/images/Pasted image 20261212205117.png",
+    "source/images/Pasted image 20261212204125.png",
+    "source/_posts/linux-设备树进阶学习.md",
+    "source/_posts/Linux-设备驱动框架.md",
+    "source/_posts/Linux-内核学习.md",
+    "source/_posts/quard-star 项目.md",
+    "source/_posts/Linux-内存管理子系统-各种分配机制的实现.md",
+    "source/_posts/Linux-内存管理子系统-启动流程梳理（详细梳理）.md",
+    "source/_posts/Linux-内存管理子系统-启动流程梳理（简要理解）.md",
+    "source/_posts/未命名 1.md",
+    "source/_posts/infra-EP并行学习.md",
+    "source/_posts/infra-量化基础知识梳理.md",
+    "source/_posts/infra-vllm基础框架的系统性梳理（一张图版）.md",
+    "source/_posts/infra-AWQ量化算法解析.md",
+    "source/_posts/[infra-AWQ量化算法解析.md",
+    "source/_posts/infra-手敲my_nano_vllm复盘.md",
     "source/_posts/infra-FlashAttention学习.md",
-    "source/flashattention-online-softmax-animation.html",
-    "source/images/IMG_9252.heic",
-    "source/_posts/infra-流畅的python-学习.md",
-    "source/_posts/学习计划.md",
-    "source/_posts/cpp-基础复盘.md",
-    "source/_posts/cache-学习笔记.md",
-    "source/_posts/大模型学习项目1-7B模型QLoRA指令微调-SFT.md",
-    "source/_posts/基于cuda自制llama大模型推理框架.md",
-    "source/_posts/leecode-ACM模式输入输出.md",
-    "source/_posts/infra-面经整理.md",
-    "source/_posts/infra-现代c++学习.md",
-    "source/_posts/infra-深度学习基础-pytorch+python.md",
-    "source/_posts/infra-单元测试库GTest+glog.md",
+    "source/_posts/infra-基于vllm的my-vllm大模型推理框架二次优化.md",
     "source/_posts/infra-nano-vllm 源码解读.md",
-    "source/_posts/infra-Transformer 推理性能分析.md",
-    "source/_posts/infra-Nsight Compute学习笔记.md",
-    "source/_posts/infra-CUDA编程.md",
-    "source/_posts/move_semantics.md",
-    "source/_posts/stm32-定时器.md",
-    "source/_posts/stm32-esp32s3-imx-存储架构讨论.md",
-    "source/_posts/深度学习基础-pytorch+python.md",
-    "source/_posts/imx6ull-基础复盘.md",
-    "source/_posts/imx6ull-按键输入实验.md",
-    "blog_mac_compatible.sh",
-    "source/_posts/现代c++学习.md"
+    "source/_posts/未命名.md",
+    "source/_posts/infra-基于cuda自制llama大模型推理框架.md",
+    "source/_posts/infra-注意力机制学习.md",
+    "source/_posts/infra-GPU各种性能参数学习.md",
+    "source/_posts/infra-rk3588端侧推理.md",
+    "tools/generate-software-catalog.js",
+    "tools",
+    "source/software/paper2zh/index.html",
+    "source/software/assets/software.css",
+    "source/software/assets/DOWNLOAD-COUNT.md",
+    "source/software/assets/download-count.json",
+    "source/software/assets/download-count.js",
+    "source/software/assets/catalog.js",
+    "source/software/assets/catalog.css",
+    "source/software/assets/CATALOG.md",
+    "source/software/assets/catalog-data.js",
+    "source/software/paper2zh",
+    "source/notes/index.md"
   ]
 }
