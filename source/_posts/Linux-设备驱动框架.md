@@ -2564,6 +2564,324 @@ static int platform_match(struct device *dev, struct device_driver *drv)
 		- <mark style="background:#fff88f"> 设备树</mark>是一种描述硬件的数据结构，它用一个非C语言的脚本来描述这些硬件设备的信息。驱动和设备之间的匹配时通过比较compatible的值。
 		- <mark style="background:#fff88f">acpi主要是用于电源管理</mark>，基本上用不到，这里就并不进行讲解了。关于设备树的匹配机制，会在设备树章节进行详细分析。
 
+<mark style="background:#fff88f">下面来简单介绍一下，platform_bus的match机制之一：id_table匹配方式</mark>
+
+在定义结构体**platform_driver**时，我们需要**提供一个id_table的数组**，该数组<mark style="background:#fff88f">说明了当前的驱动能够支持的设备</mark>。当加载该驱动时，总线的match函数发现id_table非空， 则会比较**id_table中的name成员和平台设备的name成员**，若相同，则会返回匹配的条目
+
+```c
+static const struct platform_device_id *platform_match_id(
+            const struct platform_device_id *id,
+            struct platform_device *pdev)
+
+{
+    while (id->name[0]) {
+        if (strcmp(pdev->name, id->name) == 0) {
+            pdev->id_entry = id;
+            return id;
+        }
+        id++;
+    }
+    return NULL;
+}
+```
+
+这里的代码实现并不复杂，只是通过字符串进行配对
+
+每当有新的驱动或者设备添加到总线时，总线便会调用match函数对新的设备或者驱动进行配对。 
+- platform_match_id函数中第一个参数为驱动提供的id_table，
+- 第二个参数则是待匹配的平台设备
+![[Pasted image 20261215164453.png]]
+
+
+
+![[Pasted image 20261215164511.png]]
+## 平台设备
+
+### **platform_device结构体**
+
+内核使用platform_device结构体来描述平台设备
+```c
+ struct platform_device {
+     const char *name;                                 //设备名称
+     int id;
+     struct device dev;                                //基类对象
+     u32 num_resources;
+     struct resource *resource;
+     const struct platform_device_id *id_entry;        //驱动识别的设备项
+     /* 省略部分成员 */
+ };
+```
+
+- **name：** <mark style="background:#fff88f">设备名称</mark>，总线进行匹配时，会<mark style="background:#fff88f">比较设备和驱动的名称是否一致</mark>；
+- **id：** 指定<mark style="background:#fff88f">设备的编号</mark>，Linux支持同名的设备，而**同名设备之间则是通过该编号进行区分**；
+- **dev：** 基类结构体，Linux设备模型中的device结构体，linux内核大量使用了面向对象思想，platform_device通过继承该结构体可复用它的相关代码，方便内核管理平台设备；
+- **num_resources：** 记录**资源的个数**，当结构体成员resource存放的是数组时，需要记录resource数组的个数，内核提供了宏定义ARRAY_SIZE用于计算数组的个数；
+- **resource：** **平台设备提供给驱动的资源**，如<mark style="background:#fff88f">irq，dma，内存等等</mark>。该结构体会在接下来的内容进行讲解；
+- **id_entry：** **平台总线提供的另一种匹配方式**，原理依然是通过比较字符串，这部分内容会在平台总线小节中讲，这里的id_entry用于保存匹配的结果；
+
+
+### 设备信息
+
+平台设备的工作是为驱动程序提供设备信息,设备信息包括**硬件信息**和**软件信息**两部分
+
+- **硬件信息**：驱动程序需要使用到什么**寄存器**，占用哪些**中断号**、**内存资源**、IO口等等
+- **软件信息**：以太网卡设备中的MAC地址、**I2C设备中的设备地址**、SPI设备的片选信号线等等
+
+对于硬件信息，使用结构体struct resource来保存设备所提供的资源，比如设备使用的中断编号，寄存器物理地址等，结构体原型如下
+
+```c
+/*
+* Resources are tree-like, allowing
+* nesting etc..
+*/
+
+struct resource {
+    resource_size_t start;
+    resource_size_t end;
+    const char *name;
+    unsigned long flags;
+    /* 省略部分成员 */
+};
+```
+
+- **name：** 指定资源的名字，可以设置为NULL；
+- **start、end：** 指定资源的起始地址以及结束地址
+- **flags：** 用于指定该**资源的类型**，在Linux中，资源包括I/O、Memory、Register、IRQ、DMA、Bus等多种类型，最常见的有以下几种：
+![[Pasted image 20261215165205.png|413]]
+
+**设备驱动程序的主要目的是操作设备的寄存器**。
+
+不同架构的计算机提供不同的操作接口，主要有**IO端口映射**和**IO內存映射**两种方式。 
+
+- 对应于**IO端口映射**方式，只能通过专门的接口函数（如inb、outb）才能访问； 
+	- 一般不用
+- 采用**IO内存映射**的方式，可以像访问内存一样，去读写寄存器。<mark style="background:#fff88f">在嵌入式中，基本上没有IO地址空间，所以通常使用IORESOURCE_MEM</mark>
+
+在资源的**起始地址**和**结束地址**中，对于IORESOURCE_IO或者是IORESOURCE_MEM，他们**表示要使用的内存的起始位置以及结束位置**； 若是只用一个中断引脚或者是一个通道，则它们的start和end成员值必须是相等的。
+
+而对于<mark style="background:#fff88f">软件信息</mark>，这种特殊信息需要我们以<mark style="background:#fff88f">私有数据的形式进行封装保存</mark>，我们注意到platform_device结构体中，**有个device结构体类型的成员dev**。在前面章节，我们提到过Linux设备模型使用device结构体来抽象物理设备， 该结构体的成员<mark style="background:#fff88f">platform_data可用于保存设备的私有数据</mark>。**platform_data是void类型的万能指针**，无论你想要提供的是什么内容，只需要把数据的地址赋值给platform_data即可，还是以GPIO引脚号为例，示例代码如下
+
+```c
+unsigned int pin = 10;
+
+struct platform_device pdev = {
+    .dev = {
+        .platform_data = &pin;
+    }
+}
+```
+
+将保存了GPIO引脚号的变量pin地址赋值给platform_data指针，**在驱动程序中通过调用平台设备总线中的核心函数**，可以获取到我们需要的引脚号
+
+### 注册/注销平台设备
+
+![[Pasted image 20261215165747.png]]
+
+> 到这里，平台设备的知识已经讲解完毕，
+> 
+> 平台设备的主要内容是将硬件部分的代码与驱动部分的代码分开，注册到平台设备总线中。平台设备总线为设备和驱动之间搭建 了一座桥——统一的数据结构以及函数接口，设备和驱动的数据交互直接在“这座桥上”进行
+
+
+
+
+## 平台驱动
+
+### platform_driver结构体
+
+```c
+struct platform_driver {
+    int (*probe)(struct platform_device *);
+    int (*remove)(struct platform_device *);
+    struct device_driver driver;
+    const struct platform_device_id *id_table;
+
+};
+
+struct platform_device_id {
+    char name[PLATFORM_NAME_SIZE];       //这个就是一个char*,也就是驱动支持的设备名称
+    kernel_ulong_t driver_data;          //这个是支持的这个设备的配置，比如寄存器相关信息
+
+};
+```
+
+- **probe：** 函数指针，**驱动开发人员需要在驱动程序中初始化该函数指针**，当总线为设备和驱动匹配上之后，会回调执行该函数。我们一般通过该函数，**对设备进行一系列的初始化**。
+    
+- **remove：** 函数指针，驱动开发人员需要在驱动程序中初始化该函数指针，**当我们移除某个平台设备时**，会回调执行该函数指针，该函数实现的操作，**通常是probe函数实现操作的逆过程**。
+    
+- **driver：** Linux设备模型中用于抽象驱动的device_driver结构体，platform_driver继承该结构体，也就获取了设备模型驱动对象的特性；
+    
+- **id_table：** 表示该驱动能够兼容的设备类型。
+
+![[Pasted image 20261215170126.png]]
+
+
+![[Pasted image 20261215170818.png]]
+
+### 注册/注销平台驱动
+
+这个还是经典的两个方法
+![[Pasted image 20261216143415.png|503]]
+
+
+### probe中获取platform_device的软硬件设备信息
+
+![[Pasted image 20261216143505.png|560]]
+假若资源类型为IORESOURCE_IRQ，平台设备驱动还提供以下函数接口，来获取<mark style="background:#fff88f">中断引脚</mark>，
+![[Pasted image 20261216143550.png|601]]
+
+
+
+![[Pasted image 20261216143726.png]]
+
+
+
+## 平台设备驱动框架使用方法
+![[Pasted image 20261216143826.png]]
+
+
+<mark style="background:#fff88f">感觉基本上就是框架编程了</mark>
+
+![[Pasted image 20261216143926.png]]
+
+- 使用宏定义来对GPIO引脚的寄存器进行封装，具体每个寄存器的作用，可以参考《IMX6ULRM》用户手册。
+
+![[Pasted image 20261216144350.png]]
+
+![[Pasted image 20261216144732.png]]
+
+
+
+
+![[Pasted image 20261216144741.png]]
+
+
+![[Pasted image 20261216144828.png]]
+
+
+
+
+![[Pasted image 20261216145257.png]]
+
+![[Pasted image 20261216145329.png]]
+
+
+```c
+struct led_data {
+    unsigned int led_pin;
+    unsigned int clk_regshift;
+
+    unsigned int __iomem *va_dr;               //这边是定义好内核虚拟空间对象，用来ioremap到设备资源里面的物理地址MMIO
+    unsigned int __iomem *va_gdir;
+    unsigned int __iomem *va_iomuxc_mux;
+    unsigned int __iomem *va_ccm_ccgrx;
+    unsigned int __iomem *va_iomux_pad;
+
+    struct cdev led_cdev;                      //同时新增了cdev的文件操作路径接口，这样和sysfs一样可以控制
+};
+
+static int led_pdrv_probe(struct platform_device *pdev)
+{
+    struct led_data *cur_led;
+    unsigned int *led_hwinfo;
+
+    struct resource *mem_dr;
+    struct resource *mem_gdir;
+    struct resource *mem_iomuxc_mux;
+    struct resource *mem_ccm_ccgrx;
+    struct resource *mem_iomux_pad;
+
+    dev_t cur_dev;
+    int ret = 0;
+
+    printk("led platform driver probe\n");
+
+    //第一步：提取平台设备提供的资源
+    cur_led = devm_kzalloc(&pdev->dev, sizeof(struct led_data), GFP_KERNEL);
+    if(!cur_led)
+        return -ENOMEM;
+
+    led_hwinfo = devm_kzalloc(&pdev->dev, sizeof(unsigned int)*2, GFP_KERNEL);
+    if(!led_hwinfo)
+        return -ENOMEM;
+
+    /* get the pin for led and the reg's shift */
+    led_hwinfo = dev_get_platdata(&pdev->dev);
+    cur_led->led_pin = led_hwinfo[0];
+    cur_led->clk_regshift = led_hwinfo[1];
+
+    /* get platform resource */
+    mem_dr = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    mem_gdir = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+    mem_iomuxc_mux = platform_get_resource(pdev, IORESOURCE_MEM, 2);
+    mem_ccm_ccgrx = platform_get_resource(pdev, IORESOURCE_MEM, 3);
+    mem_iomux_pad = platform_get_resource(pdev, IORESOURCE_MEM, 4);
+
+    cur_led->va_dr =
+        devm_ioremap(&pdev->dev, mem_dr->start, resource_size(mem_dr));
+
+    cur_led->va_gdir =
+        devm_ioremap(&pdev->dev, mem_gdir->start, resource_size(mem_gdir));
+
+    cur_led->va_iomuxc_mux =
+        devm_ioremap(&pdev->dev, mem_iomuxc_mux->start,resource_size(mem_iomuxc_mux));
+
+    cur_led->va_ccm_ccgrx =
+        devm_ioremap(&pdev->dev, mem_ccm_ccgrx->start,
+            resource_size(mem_ccm_ccgrx));
+
+    cur_led->va_iomux_pad =
+        devm_ioremap(&pdev->dev, mem_iomux_pad->start,resource_size(mem_iomux_pad));
+
+    //第二步：注册字符设备
+    cur_dev = MKDEV(DEV_MAJOR, pdev->id);
+
+    register_chrdev_region(cur_dev, 1, "led_cdev");
+    cdev_init(&cur_led->led_cdev, &led_cdev_fops);
+
+    ret = cdev_add(&cur_led->led_cdev, cur_dev, 1);
+    if(ret < 0)
+    {
+        printk("fail to add cdev\n");
+        goto add_err;
+    }
+
+    device_create(my_led_class, NULL, cur_dev, NULL, DEV_NAME "%d", pdev->id);
+
+    /* save as drvdata */
+    platform_set_drvdata(pdev, cur_led);
+    return 0;
+
+add_err:
+    unregister_chrdev_region(cur_dev, 1);
+    return ret;
+
+}
+```
+![[Pasted image 20261216145642.png]]
+
+
+
+
+具体可以参考
+
+- [[Linux-平台设备驱动-答疑1-MODULE_DEVICE_TABLE]]
+- [[Linux-平台设备驱动-答疑2-整体驱动架构]]
+- [[Linux-平台设备驱动-答疑3- pdev,pdrv关联关系分析]]
+- [[Linux-平台设备驱动-答疑4-open中，inode定位运行时资源]]
+- [[Linux-平台设备驱动-答疑5-实例内存分配]]
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

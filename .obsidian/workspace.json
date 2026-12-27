@@ -216,9 +216,303 @@
               "icon": "lucide-file",
               "title": "Linux-设备驱动框架"
             }
+          },
+          {
+            "id": "cf3025177063b6c9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-平台设备驱动-答疑1-MODULE_DEVICE_TABLE.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-平台设备驱动-答疑1-MODULE_DEVICE_TABLE"
+            }
+          },
+          {
+            "id": "09584dc0e6b80ffd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-平台设备驱动-答疑2-整体驱动架构.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-平台设备驱动-答疑2-整体驱动架构"
+            }
+          },
+          {
+            "id": "b767d7d5b998b225",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-平台设备驱动-答疑3- pdev,pdrv关联关系分析.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-平台设备驱动-答疑3- pdev,pdrv关联关系分析"
+            }
+          },
+          {
+            "id": "9c9d19ab39a00cf9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-平台设备驱动-答疑4-open中，inode定位运行时资源.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-平台设备驱动-答疑4-open中，inode定位运行时资源"
+            }
+          },
+          {
+            "id": "1e296c7e6d5e3816",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-设备驱动框架.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-设备驱动框架"
+            }
+          },
+          {
+            "id": "7c9c25b80e3a8a75",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/linux-设备树进阶学习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "linux-设备树进阶学习"
+            }
+          },
+          {
+            "id": "8fb43e1aa5cddc82",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-平台设备驱动+设备树-led驱动案例源码.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-平台设备驱动+设备树-led驱动案例源码"
+            }
+          },
+          {
+            "id": "7c5141f7954721f1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-pinctrl子系统，GPIO子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-pinctrl子系统，GPIO子系统"
+            }
+          },
+          {
+            "id": "08110e18e044da18",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-pinctrl子系统，GPIO子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-pinctrl子系统，GPIO子系统"
+            }
+          },
+          {
+            "id": "2e87637d23f744b7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-gpio子系统申请资源使用pinctrl子系统干什么？.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-gpio子系统申请资源使用pinctrl子系统干什么？"
+            }
+          },
+          {
+            "id": "f11bff40f9ff8e25",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-i2c复习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-i2c复习"
+            }
+          },
+          {
+            "id": "417abda113c4811b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-i2c子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-i2c子系统"
+            }
+          },
+          {
+            "id": "6ed25c5903fd40b6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-i2c子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-i2c子系统"
+            }
+          },
+          {
+            "id": "7be3fab60ba7adec",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-i2c子系统-全流程trace.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-i2c子系统-全流程trace"
+            }
+          },
+          {
+            "id": "9f098749b8820475",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-中断子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-中断子系统"
+            }
+          },
+          {
+            "id": "9e048bb24c7dae3b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-中断子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-中断子系统"
+            }
+          },
+          {
+            "id": "359740c18691334e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-input子系统（未完）.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-input子系统（未完）"
+            }
+          },
+          {
+            "id": "4c50d7e3957f21e3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-DMA子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-DMA子系统"
+            }
+          },
+          {
+            "id": "3af49361fe7b6726",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-IOMMU子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-IOMMU子系统"
+            }
+          },
+          {
+            "id": "934a17cb8d7ad37e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-v4l2框架.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-v4l2框架"
+            }
+          },
+          {
+            "id": "8753b660eaa84da3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/Linux-DMA子系统.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux-DMA子系统"
+            }
           }
         ],
-        "currentTab": 14
+        "currentTab": 35
       }
     ],
     "direction": "vertical"
@@ -277,7 +571,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 298.16668701171875
+    "width": 459.5
   },
   "right": {
     "id": "c028cbc65eb73c5b",
@@ -355,7 +649,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/Linux-设备驱动框架.md",
+                "file": "source/_posts/Linux-DMA子系统.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -382,53 +676,53 @@
       "bases:新建数据库": false
     }
   },
-  "active": "0f0ba4fdfef3092a",
+  "active": "8753b660eaa84da3",
   "lastOpenFiles": [
-    "source/images/Pasted image 20261213110201.png",
-    "source/images/Pasted image 20261213104055.png",
-    "source/images/Pasted image 20261213103825.png",
-    "source/images/Pasted image 20261213103811.png",
-    "source/images/Pasted image 20261213103801.png",
-    "source/images/Pasted image 20261213101918.png",
-    "source/images/Pasted image 20261212210340.png",
-    "source/images/Pasted image 20261212205425.png",
-    "source/images/Pasted image 20261212205126.png",
-    "source/images/Pasted image 20261212205117.png",
-    "source/images/Pasted image 20261212204125.png",
+    "source/images/Pasted image 20261225155109.png",
+    "source/images/Pasted image 20261225151736.png",
+    "source/images/Pasted image 20261225151637.png",
+    "source/images/Pasted image 20261225150110.png",
+    "source/images/Pasted image 20261225142531.png",
+    "source/_posts/Linux-分层总线架构.md",
+    "source/_posts/Linux-DMA子系统.md",
+    "source/images/Pasted image 20261225140708.png",
+    "source/images/Pasted image 20261225134128.png",
+    "source/images/Pasted image 20261225133959.png",
+    "source/images/Pasted image 20261225133941.png",
+    "source/images/Pasted image 20261224212228.png",
+    "source/images/Pasted image 20261224212044.png",
+    "source/_posts/Linux-i2c子系统.md",
+    "source/_posts/Linux-input子系统（未完）.md",
+    "source/_posts/未命名 2.md",
+    "source/_posts/Linux-v4l2框架.md",
+    "source/_posts/Linux-IOMMU子系统.md",
+    "source/_posts/Linux-中断下半部.md",
+    "source/_posts/Linux-中断子系统.md",
+    "source/_posts/Linux-i2c子系统-全流程trace.md",
+    "source/_posts/Linux-i2c复习.md",
+    "source/_posts/Linux-设备模型-复习.md",
+    "source/_posts/Linux-gpio子系统申请资源使用pinctrl子系统干什么？.md",
+    "source/_posts/Linux-pinctrl子系统，GPIO子系统.md",
+    "source/_posts/Linux-gpio子系统，pinctrl子系统详解.md",
+    "source/_posts/Linux-平台设备驱动+设备树-led驱动案例源码.md",
     "source/_posts/linux-设备树进阶学习.md",
     "source/_posts/Linux-设备驱动框架.md",
+    "source/_posts/Linux-平台设备驱动-led驱动案例源码.md",
+    "source/_posts/Linux-平台设备驱动-答疑5-实例内存分配.md",
+    "source/_posts/Linux-平台设备驱动-答疑4-open中，inode定位运行时资源.md",
+    "source/_posts/Linux-平台设备驱动-答疑3- pdev,pdrv关联关系分析.md",
+    "source/_posts/Linux-平台设备驱动-答疑2-整体驱动架构.md",
+    "source/_posts/Linux-平台设备驱动-答疑1-MODULE_DEVICE_TABLE.md",
     "source/_posts/Linux-内核学习.md",
-    "source/_posts/quard-star 项目.md",
-    "source/_posts/Linux-内存管理子系统-各种分配机制的实现.md",
-    "source/_posts/Linux-内存管理子系统-启动流程梳理（详细梳理）.md",
-    "source/_posts/Linux-内存管理子系统-启动流程梳理（简要理解）.md",
-    "source/_posts/未命名 1.md",
-    "source/_posts/infra-EP并行学习.md",
-    "source/_posts/infra-量化基础知识梳理.md",
-    "source/_posts/infra-vllm基础框架的系统性梳理（一张图版）.md",
-    "source/_posts/infra-AWQ量化算法解析.md",
-    "source/_posts/[infra-AWQ量化算法解析.md",
-    "source/_posts/infra-手敲my_nano_vllm复盘.md",
-    "source/_posts/infra-FlashAttention学习.md",
-    "source/_posts/infra-基于vllm的my-vllm大模型推理框架二次优化.md",
-    "source/_posts/infra-nano-vllm 源码解读.md",
-    "source/_posts/未命名.md",
-    "source/_posts/infra-基于cuda自制llama大模型推理框架.md",
-    "source/_posts/infra-注意力机制学习.md",
-    "source/_posts/infra-GPU各种性能参数学习.md",
-    "source/_posts/infra-rk3588端侧推理.md",
     "tools/generate-software-catalog.js",
     "tools",
     "source/software/paper2zh/index.html",
     "source/software/assets/software.css",
-    "source/software/assets/DOWNLOAD-COUNT.md",
     "source/software/assets/download-count.json",
     "source/software/assets/download-count.js",
     "source/software/assets/catalog.js",
     "source/software/assets/catalog.css",
-    "source/software/assets/CATALOG.md",
     "source/software/assets/catalog-data.js",
-    "source/software/paper2zh",
-    "source/notes/index.md"
+    "source/software/paper2zh"
   ]
 }

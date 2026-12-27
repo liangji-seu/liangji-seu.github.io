@@ -5,12 +5,12 @@
 
 这里引入一个非常重要的概念：**Device Tree Binding（设备树绑定规范）**。
 
-DTS 语法只是规定了如何描述节点和属性，而 Binding 规定了某一类设备：
+DTS 语法只是规定了如何描述节点和属性，<mark style="background:#fff88f">而 Binding 规定了某一类设备</mark>：
 
-- 必须具有哪些属性。
-- 可以具有哪些可选属性。
-- 每个属性的数据类型和取值范围。
-- 属性中的每一个数字究竟代表什么。
+- **必须具有哪些属性**。
+- 可以**具有哪些可选属性**。
+- **每个属性的数据类型和取值范围。**
+- **属性中的每一个数字究竟代表什么**。
 
 因此，当你拿到一个陌生设备，不知道设备树该怎么写时，除了阅读驱动源码，还应该查看它对应的 Binding 文档。
 
@@ -153,11 +153,11 @@ uart0: uart0@10000000 {
 };
 ```
 
-`phandle` 本质上就是设备树中一个节点的唯一数字标识符。
+`phandle` <mark style="background:#fff88f">本质上就是设备树中一个节点的唯一数字标识符。</mark>
 
 你完全可以将它理解成 C 语言中引用一个结构体实例的方式，但它并不是真正的内存指针。
 
-例如，假设 Linux 已经将 DTB 解析成了内存中的 `struct device_node` 实例：
+例如，<mark style="background:#fff88f">假设 Linux 已经将 DTB 解析成了内存中的 `struct device_node` 实例</mark>：
 
 ```
 DDR（内核动态分配区域，示意）
@@ -223,7 +223,7 @@ uart0: serial@10000000 {
 
 # **四、interrupt-controller 和 #interrupt-cells**
 
-我们先学习中断控制器作为**资源提供者（Provider）**，需要声明什么属性。
+<mark style="background:#fff88f">我们先学习中断控制器作为**资源提供者（Provider）**，需要声明什么属性。</mark>
 
 以 PLIC 为例：
 
@@ -247,9 +247,9 @@ plic@c000000 {
 interrupt-controller;
 ```
 
-这是一个布尔属性。
+<mark style="background:#fff88f">这是一个布尔属性。</mark>
 
-它没有具体的数值，属性存在就表示这个节点是一个中断控制器节点。
+它没有具体的数值，<mark style="background:#fff88f">属性存在就表示这个节点是一个中断控制器节点</mark>。
 
 它声明的是：**这个设备可以作为其他设备的中断父节点，提供一个中断域。**
 
@@ -264,11 +264,8 @@ interrupt-controller;
 这个属性与之前学习的 `#address-cells` 有类似之处。
 
 - `#address-cells`：描述一个地址需要多少个 32 bit cell。
-    
 - `#size-cells`：描述一个大小需要多少个 32 bit cell。
-    
 - `#interrupt-cells`：描述一个中断需要多少个 32 bit cell。
-    
 
 在你这个 PLIC 的 Binding 中，一个中断只需要一个整数，也就是 PLIC 的中断源 ID。
 
@@ -300,7 +297,7 @@ interrupts = <10 11 12>;
 
 中断 3
 
-每个中断描述占用一个 cell，共三个中断。
+<mark style="background:#fff88f">每个中断描述占用一个 cell</mark>，共三个中断。
 
 **情况 B：#interrupt-cells =** **<2>**
 
@@ -316,9 +313,9 @@ interrupts = <10 11 12>;
 
 中断 2
 
-假设该控制器规定第一个 cell 表示中断 ID，第二个表示触发方式。
+<mark style="background:#fff88f">假设该控制器规定第一个 cell 表示中断 ID，第二个表示触发方式。</mark>
 
-具体每个 cell 的含义，由对应的中断控制器 Binding 决定，而不是由 `#interrupt-cells` 决定。
+<mark style="background:#fff88f">具体每个 cell 的含义，由对应的中断控制器 Binding 决定，而不是由 `#interrupt-cells` 决定</mark>。
 
 ![[Pasted image 20261202181911.png]]
 
@@ -339,24 +336,24 @@ uart0: uart0@10000000 {
 
 两个属性配合起来表达完整的中断连接关系。
 
-|属性|数值|含义|
-|---|---|---|
-|`interrupt-parent`|`0x11`|中断连接到哪个控制器|
-|`interrupts`|`0xa`|在该控制器中对应哪个中断源|
-|`#interrupt-cells`|`1`|由 PLIC 声明，规定中断描述格式|
+| 属性                 | 数值     | 含义                 |
+| ------------------ | ------ | ------------------ |
+| `interrupt-parent` | `0x11` | 中断连接到哪个控制器         |
+| `interrupts`       | `0xa`  | 在该控制器中对应哪个中断源      |
+| `#interrupt-cells` | `1`    | 由 PLIC 声明，规定中断描述格式 |
 
 对应的硬件结构就是：
 ![[Pasted image 20261202181925.png]]
 
-interrupt-parent 选择 PLIC 实例，interrupts 选择该实例的中断源。
+<mark style="background:#fff88f">interrupt-parent 选择 PLIC 实例</mark>，<mark style="background:#d3f8b6">interrupts 选择该实例的中断源。</mark>
 
 这里的 `interrupts = <10>` **不是 Linux 内核分配的 IRQ 编号，也不是 RISC-V 的中断 cause。**
 
-它是 PLIC 内部的硬件中断源编号（hwirq）。
+<mark style="background:#fff88f">它是 PLIC 内部的硬件中断源编号（hwirq）</mark>。
 
-Linux IRQ Framework 后续会通过 `irq_domain`，将这个硬件中断编号映射成 Linux 内部使用的虚拟 IRQ 编号（virq）。
+<mark style="background:#b1ffff">Linux IRQ Framework 后续会通过 `irq_domain`，将这个硬件中断编号映射成 Linux 内部使用的虚拟 IRQ 编号（virq）。</mark>
 
-还有一点：`interrupt-parent` 可以从上级节点继承，因此不一定每个设备节点都需要显式声明。
+<mark style="background:#fff88f">还有一点：`interrupt-parent` 可以从上级节点继承，因此不一定每个设备节点都需要显式声明。</mark>
 
 例如也可以写成：
 
@@ -374,7 +371,7 @@ soc {
 };
 ```
 
-这样 UART0 和 UART1 就可以使用上级节点指定的中断父节点。
+<mark style="background:#fff88f">这样 UART0 和 UART1 就可以使用上级节点指定的中断父节点</mark>。
 
 这里的 10、11 只是为了演示语法，并不是对你原始设备树中断分配的修改建议。
 
@@ -403,11 +400,11 @@ plic@c000000 {
 };
 ```
 
-为什么 PLIC 自己也是一个中断控制器，却还需要描述自己的中断？
+<mark style="background:#d2cbff">为什么 PLIC 自己也是一个中断控制器，却还需要描述自己的中断</mark>？
 
 因为 **PLIC 相对于 UART 是中断资源的提供者，相对于 CPU INTC 又是中断信号的产生者。**
 
-一个设备可以同时具有 Provider 和 Consumer 两种身份。
+<mark style="background:#40a9ff">一个设备可以同时具有 Provider 和 Consumer 两种身份</mark>。
 
 ## **6.1 interrupts-extended 的数据格式**
 
@@ -420,7 +417,7 @@ interrupts = <10>;
 
 只能统一指定一个中断父节点。
 
-但 PLIC 需要连接 8 个 Hart，每个 Hart 又有自己的本地中断逻辑，显然不能通过一个 `interrupt-parent` 来描述所有连接。
+<mark style="background:#fff88f">但 PLIC 需要连接 8 个 Hart，每个 Hart 又有自己的本地中断逻辑，显然不能通过一个 `interrupt-parent` 来描述所有连接</mark>。
 
 于是引入了：
 
@@ -434,7 +431,6 @@ interrupts-extended = <
 
 其中每一个 `interrupt_specifier` 占用几个 cell，由它所引用的中断控制器的 `#interrupt-cells` 决定。
 
-devicetree-org.github.io
 
 在你的设备树中，每个 CPU INTC 都是：
 
@@ -492,16 +488,16 @@ S 态外部中断
 
 这个就需要结合之前学习的 RISC-V 中断机制了。
 
-这里引用的不是 PLIC，而是 `riscv,cpu-intc`，所以中断编号的含义也发生了变化。
+这里引用的不是 PLIC，而是 `riscv,cpu-intc`，所以中断编号的含义也发生了变化。也就是<mark style="background:#fff88f">中断Cause</mark>
 
-|十六进制|十进制|RISC-V 本地中断类型|对应 pending 位|
-|---|---|---|---|
-|`0x1`|1|Supervisor Software Interrupt|SSIP|
-|`0x3`|3|Machine Software Interrupt|MSIP|
-|`0x5`|5|Supervisor Timer Interrupt|STIP|
-|`0x7`|7|Machine Timer Interrupt|MTIP|
-|`0x9`|9|Supervisor External Interrupt|SEIP|
-|`0xb`|11|Machine External Interrupt|MEIP|
+| 十六进制  | 十进制 | RISC-V 本地中断类型                 | 对应 pending 位 |
+| ----- | --- | ----------------------------- | ------------ |
+| `0x1` | 1   | Supervisor Software Interrupt | SSIP         |
+| `0x3` | 3   | Machine Software Interrupt    | MSIP         |
+| `0x5` | 5   | Supervisor Timer Interrupt    | STIP         |
+| `0x7` | 7   | Machine Timer Interrupt       | MTIP         |
+| `0x9` | 9   | Supervisor External Interrupt | SEIP         |
+| `0xb` | 11  | Machine External Interrupt    | MEIP         |
 
 也就是说：
 
@@ -611,15 +607,15 @@ clint@2000000 {
 riscv,ndev = <0x35>;
 ```
 
-PLIC 支持的外部中断源数量为：
+<mark style="background:#fff88f">PLIC 支持的外部中断源数量</mark>为：
 
-\[ \text{0x35}=53 \]
+0x35=53
 
 也就是有效中断源 ID 为 1～53，ID 0 保留。
 
-这个属性属于 PLIC 的设备绑定属性，不是所有设备都有的通用属性。
+这个属性属于<mark style="background:#fff88f"> PLIC 的设备绑定属性</mark>，不是所有设备都有的通用属性。
 
-驱动可以根据这个值建立对应的中断域，管理 PLIC 的硬件中断源。
+<mark style="background:#fff88f">驱动可以根据这个值建立对应的中断域，管理 PLIC 的硬件中断源</mark>。
 
 ## **8.2 timebase-frequency**
 
@@ -629,7 +625,7 @@ cpus {
 };
 ```
 
-表示 RISC-V 系统时间计数器的频率：
+表示 <mark style="background:#fff88f">RISC-V 系统时间计数器的频率</mark>：
 
 \[ \text{0x989680}=10\,000\,000\ \text{Hz} \]
 
@@ -651,7 +647,7 @@ uart0@10000000 {
 
 \[ \text{0x384000}=3\,686\,400\ \text{Hz} \]
 
-UART 驱动需要知道输入时钟频率，才能计算波特率对应的分频参数。
+<mark style="background:#fff88f">UART 驱动需要知道输入时钟频率</mark>，<mark style="background:#fff88f">才能计算波特率对应的分频参数。</mark>
 
 例如，对于典型的 16550 UART：
 
@@ -674,9 +670,9 @@ soc {
 };
 ```
 
-`ranges` 描述子总线地址空间与父总线地址空间之间的地址转换关系。
+`ranges` 描述<mark style="background:#fff88f">子总线地址空间与父总线地址空间之间的地址转换关系</mark>。
 
-你的 `ranges` 是空属性，表示恒等地址映射。
+你的 `ranges` 是<mark style="background:#d3f8b6">空属性，表示恒等地址映射</mark>。
 
 ```
 soc 子总线地址          CPU 物理地址空间
@@ -727,23 +723,22 @@ cpu0: cpu@0 {
 };
 ```
 
-|属性|含义|
-|---|---|
-|`device_type`|节点描述的是 CPU|
-|`reg`|RISC-V Hart ID，而不是 MMIO 地址|
-|`compatible`|CPU 的兼容类型|
-|`riscv,isa`|CPU 支持的 RISC-V ISA 扩展，旧式描述格式|
-|`mmu-type`|Hart 支持的最高 MMU 地址转换模式|
-|`status`|CPU 是否可用|
-|`phandle`|CPU 节点的唯一引用编号|
+| 属性            | 含义                                                                   |
+| ------------- | -------------------------------------------------------------------- |
+| `device_type` | 节点描述的是 CPU                                                           |
+| `reg`         | <mark style="background:#d3f8b6">RISC-V Hart ID</mark>，而不是 MMIO 地址   |
+| `compatible`  | CPU 的兼容类型                                                            |
+| `riscv,isa`   | C<mark style="background:#fff88f">PU 支持的 RISC-V ISA 扩展</mark>，旧式描述格式 |
+| `mmu-type`    | <mark style="background:#fff88f">Hart 支持的最高 MMU 地址转换模式</mark>        |
+| `status`      | CPU 是否可用                                                             |
+| `phandle`     | CPU 节点的唯一引用编号                                                        |
 
 这里你应该特别注意 `reg`。
 
-`reg` 并不一定表示设备寄存器的物理地址，其具体含义与所在总线及节点的 Binding 有关。
+<mark style="background:#fff88f">`reg` 并不一定表示设备寄存器的物理地址，其具体含义与所在总线及节点的 Binding 有关</mark>。
 
-CPU 节点中的 `reg` 表示 Hart ID。
+<mark style="background:#fff88f">CPU 节点中的 `reg` 表示 Hart ID</mark>。
 
-GitHub
 
 ## **8.6 cpu-map**
 
@@ -780,13 +775,40 @@ CPU 节点描述每个 Hart 自身具备什么能力，而 `cpu-map` 描述这�
 
 Linux 可以利用这些拓扑信息辅助建立调度拓扑。
 
+## **8.7 /aliases 和 /chosen 怎么配合使用？**
+
+假设串口节点的标签是 `uart0:`，完整路径是 `/soc/serial@10000000`。在根节点下可以这样写：
+
+```dts
+/ {
+    aliases {
+        serial0 = &uart0;
+    };
+
+    chosen {
+        stdout-path = "serial0:115200n8";
+        bootargs = "root=/dev/mmcblk0p2 rootwait";
+    };
+};
+```
+
+- **`/aliases`** 给节点路径起别名。这里 `uart0` 是 DTS 源码中的标签，`serial0` 是别名。编译后，`/aliases/serial0` 的值是路径字符串 `"/soc/serial@10000000"`。对比前面的 `<&uart0>`，尖括号里的引用会编码成数值 phandle。
+- **`/chosen`** 用于向内核传递本次启动的配置。上例中，`stdout-path` 通过 `serial0` 选中串口，`115200n8` 表示波特率 115200、无校验、8 位数据。`bootargs` 指定根文件系统所在分区，并让内核等待设备就绪。U-Boot 可以在启动前更新这些属性。
+
+在开发板上可以直接查看这两个字符串属性：
+
+```sh
+tr '\0' '\n' < /proc/device-tree/aliases/serial0
+tr '\0' '\n' < /proc/device-tree/chosen/stdout-path
+```
+
 # **九、其他 Framework 的设备树属性，其实也是相同的设计模式**
 
 你不需要将每一种 Framework 的设备树属性当成全新的知识来学习。
 
-它们基本都采用了 **Provider + Consumer** 的设计模式。
+<mark style="background:#fff88f">它们基本都采用了 **Provider + Consumer** 的设计模式</mark>。
 
-我们虚构一个比 Quard Star 更复杂的 SoC，其中 UART 需要使用时钟、复位、DMA、引脚复用等资源。
+我们虚构一个比 Quard Star 更复杂的 SoC，其中 UART 需要使用<mark style="background:#fff88f">时钟</mark>、<mark style="background:#fff88f">复位</mark>、<mark style="background:#fff88f">DMA</mark>、<mark style="background:#fff88f">引脚复用</mark>等资源。
 
 ```
 uart0: serial@10000000 {
@@ -813,7 +835,7 @@ uart0: serial@10000000 {
 
 这是用于理解资源引用机制的示意节点，并不是经过具体 UART Binding 校验、可以直接加入 Quard Star 的配置。
 
-UART 节点通过 phandle 引用其他硬件资源提供者。各参数的具体含义由对应 Provider 的 Binding 规定。
+UART 节点通过 phandle 引用其他硬件资源提供者。<mark style="background:#fff88f">各参数的具体含义由对应 Provider 的 Binding 规定</mark>。
 ![[Pasted image 20261202182035.png]]
 这些属性存在很明显的对应关系：
 
@@ -831,7 +853,7 @@ UART 节点通过 phandle 引用其他硬件资源提供者。各参数的具体
 |Pinctrl|引脚配置子节点|`pinctrl-0` 等|
 |Regulator|电源提供者节点|`xxx-supply`|
 
-可以看到，绝大多数资源引用都可以抽象为：
+<mark style="background:#fff88f">可以看到，绝大多数资源引用都可以抽象为</mark>：
 
 ```
 资源属性 = <&资源提供者 参数1 参数2 ...>;
@@ -843,18 +865,37 @@ UART 节点通过 phandle 引用其他硬件资源提供者。各参数的具体
 
 # **十、Linux 驱动如何使用这些属性？**
 
-你之前已经学习了 OF API，知道可以直接读取属性：
+## **10.1 常用 OF 接口速查**
 
+Linux 用 `struct device_node` 表示一个设备树节点。对于由设备树创建的 platform 设备，进入 `probe()` 后，直接从 `pdev->dev.of_node` 取当前节点即可。
+
+例如，读取前面 UART 节点的第一个时钟名称：
+
+```c
+struct device_node *np = pdev->dev.of_node;
+const char *name;
+
+if (np && !of_property_read_string_index(np, "clock-names", 0, &name))
+    dev_info(&pdev->dev, "clock: %s\n", name);  // baudclk
 ```
-of_property_read_u32();
-of_property_read_string();
-of_find_node_by_phandle();
-of_parse_phandle_with_args();
-```
 
-但在实际的 Linux 驱动开发中，通常不需要自己手动解析所有属性。
+| 想做什么 | 常用 OF 接口 |
+| --- | --- |
+| 按路径或别名查节点 | `of_find_node_by_path("/chosen")`、`of_find_node_by_path("serial0")` |
+| 按 compatible 查节点 | `of_find_compatible_node(NULL, NULL, "ns16550a")` |
+| 找父节点、按名字找子节点 | `of_get_parent()`、`of_get_child_by_name()` |
+| 读整数、整数数组 | `of_property_read_u32()`、`of_property_read_u32_array()` |
+| 读字符串、判断布尔属性是否存在 | `of_property_read_string()`、`of_property_read_bool()` |
+| 按 phandle 找节点、解析带参数的引用 | `of_find_node_by_phandle()`、`of_parse_phandle_with_args()` |
+| 将 reg 转为资源、直接映射寄存器 | `of_address_to_resource()`、`of_iomap()` |
 
-因为各个 Framework 已经封装好了对应的资源获取方法。
+**节点引用**：直接借用 `pdev->dev.of_node` 时无需额外释放。用 `of_find_node_by_path()` 等函数查到的节点，使用完要调用 `of_node_put(np)`。用 `of_iomap()` 建立的映射则用 `iounmap()` 解除。
+
+## **10.2 通过子系统接口获取资源**
+
+<mark style="background:#fff88f">在实际的 Linux 驱动开发中，通常不需要自己手动解析所有属性</mark>。
+
+因为<mark style="background:#fff88f">各个 Framework 已经封装好了对应的资源获取方法</mark>。
 
 例如一个 UART Platform Driver 的 `probe()`：
 
@@ -925,17 +966,17 @@ struct device_node / struct property
 
 例如：
 
-|获取接口|返回结果|
-|---|---|
-|`devm_clk_get()`|`struct clk *`|
-|`devm_reset_control_get_exclusive()`|`struct reset_control *`|
-|`dma_request_chan()`|`struct dma_chan *`|
-|`devm_gpiod_get()`|`struct gpio_desc *`|
-|`devm_regulator_get()`|`struct regulator *`|
-|`platform_get_irq()`|Linux IRQ 编号|
-|`devm_platform_ioremap_resource()`|MMIO 虚拟地址|
+| 获取接口                                 | 返回结果                     |
+| ------------------------------------ | ------------------------ |
+| `devm_clk_get()`                     | `struct clk *`           |
+| `devm_reset_control_get_exclusive()` | `struct reset_control *` |
+| `dma_request_chan()`                 | `struct dma_chan *`      |
+| `devm_gpiod_get()`                   | `struct gpio_desc *`     |
+| `devm_regulator_get()`               | `struct regulator *`     |
+| `platform_get_irq()`                 | Linux IRQ 编号             |
+| `devm_platform_ioremap_resource()`   | MMIO 虚拟地址                |
 
-所以，OF 子系统提供的是底层设备树数据解析能力，而各个 Framework 在此基础上进一步封装了资源管理能力。
+所以，<mark style="background:#fff88f">OF 子系统提供的是底层设备树数据解析能力</mark>，而<mark style="background:#fff88f">各个 Framework 在此基础上进一步封装了资源管理能力</mark>。
 
 # **十一、以后拿到陌生设备树，怎么知道属性的含义？**
 
