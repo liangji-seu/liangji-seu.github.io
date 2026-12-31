@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faff">
+  <meta name="description" content="NestBar 0.2.0 是 Mac 屏幕顶部的快捷面板，可查看月历、记录想法、控制音乐和暂存文件。适用于 Apple Silicon（arm64），需要 macOS 14.0 或更高版本。">
+  <link rel="canonical" href="https://liangji-seu.github.io/software/nestbar/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3ClinearGradient%20id=%22g%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%236bd6c4%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%236980f7%22/%3E%3C/linearGradient%3E%3Crect%20fill=%22url%28%23g%29%22%20width=%2264%22%20height=%2264%22%20rx=%2215%22/%3E%3Crect%20x=%228%22%20y=%2218%22%20width=%2248%22%20height=%2228%22%20rx=%229%22%20fill=%22%23101013%22/%3E%3Cpath%20stroke=%22white%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20d=%22M20%2031v2m6-5v8m6-11v14m6-11v8m6-5v2%22/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NestBar · Mac 刘海快捷面板">
+  <meta property="og:url" content="https://liangji-seu.github.io/software/nestbar/">
+  <meta property="og:description" content="把鼠标移到屏幕顶部，查看日程、随手记下想法或切换歌曲。">
+  <title>NestBar 0.2.0 · Mac 刘海快捷面板</title>
+  <style>
+    :root { color-scheme: light; --ink:#151d35; --text:#485876; --blue:#3159d6; --line:#dce3f1 }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:linear-gradient(#f8faff,white 880px); font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased }
+    h1,h2,h3,p,figure { margin:0 }
+    a { color:inherit; text-decoration:none }
+    a:hover { color:var(--blue); text-decoration:underline; text-underline-offset:.25em }
+    a:focus-visible { outline:3px solid #4460c9; outline-offset:5px }
+    .shell { width:min(1060px,90%); margin:auto }
+    header,nav,.brand,.action,footer,.menu,.widgets,.widget-title,.buttons { display:flex; align-items:center }
+    header,footer,.menu,.widget-title { justify-content:space-between }
+    header { min-height:72px; border-bottom:1px solid var(--line) }
+    nav,footer { color:var(--text); font-size:14px; gap:28px }
+    .brand { gap:10px; font-size:20px; font-weight:700; letter-spacing:-.04em }
+    .brand img { border-radius:8px; box-shadow:0 3px 10px #465bae29 }
+    .hero { text-align:center; padding:clamp(44px,5vw,72px) 0 38px }
+    .version { color:var(--blue); font-size:13px; font-weight:650; letter-spacing:.06em }
+    h1 { margin:12px 0 14px; font-size:clamp(38px,5.1vw,68px); line-height:1.15; letter-spacing:-.055em; font-weight:700 }
+    .lead { font-size:clamp(16px,1.55vw,19px); color:var(--text); text-wrap:balance }
+    .compat { font-size:14px; margin:13px 0 8px; font-weight:550 }
+    .action { justify-content:center; gap:22px; margin-top:26px; font-size:14px }
+    .download { display:inline-flex; align-items:center; gap:10px; color:white; background:var(--blue); border-radius:24px; padding:11px 22px; font-weight:600; font-size:16px; box-shadow:0 5px 14px #355be22e }
+    .download:hover { color:white; background:#2046bd; text-decoration:none }
+    .action a + a { color:var(--blue); font-weight:550 }
+    .compat span { display:inline-block }
+    .compat span:before { content:"·"; margin:0 9px 0 3px }
+    li code { overflow-wrap:anywhere }
+    .warning { color:#805126; font-size:13px; text-wrap:balance }
+    .warning span { display:inline-block }
+    .screen { position:relative; overflow:hidden; isolation:isolate; border:6px solid #121723; border-bottom:0; border-radius:26px 26px 0 0; background:#9199ed; box-shadow:0 20px 55px -25px #34499c75; height:312px }
+    .sky { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    .menu { background:#fff3; padding:0 18px; font:600 12px/28px -apple-system,sans-serif; color:#171e39 }
+    .menu span { display:flex; align-items:center; gap:9px }
+    .island { position:absolute; top:0; left:50%; transform:translateX(-50%); width:min(77%,750px); padding:13px 8px 21px; color:white; background:#07070a; border-radius:0 0 34px 34px; box-shadow:0 13px 28px #2b164c55; font-size:13px; line-height:1.55 }
+    .island:before,.island:after { content:""; position:absolute; top:0; width:18px; height:18px }
+    .island:before { right:100%; background:radial-gradient(circle at bottom left,transparent 17px,#07070a 18px) }
+    .island:after { left:100%; background:radial-gradient(circle at bottom right,transparent 17px,#07070a 18px) }
+    .widget-title { padding:0 18px 14px; color:#bec2cf; font-size:12px; font-weight:600 }
+    .widget-title svg { display:block }
+    .widgets>div { padding:0 4%; flex:1; min-width:0 }
+    .widgets>div+div { border-left:1px solid #373841 }
+    .widgets strong { display:block; font-size:14px; margin-bottom:10px }
+    .month { display:grid; grid-template-columns:repeat(7,1fr); font-size:11px; text-align:center; line-height:19px; font-variant-numeric:tabular-nums }
+    .month b { color:#aaaab4; font-weight:500 }
+    .today { color:#07070a; background:#7cdbc7; border-radius:10px }
+    .note { color:#e7e7ec; line-height:2; margin-top:4px }
+    .widgets .note-list { flex:1.25; align-self:stretch }
+    .widgets .calendar { flex:1.15 }
+    .player { text-align:center }
+    .cover { display:grid; place-items:center; margin:0 auto 12px; width:74px; height:74px; border-radius:14px; background:linear-gradient(140deg,#9aacf1,#54407f 60%,#ea9b92); color:white; font-size:36px }
+    .buttons { justify-content:center; gap:20px; color:#d7d8e0; font-size:16px }
+    .buttons i { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#35373c; color:white; font-size:12px; font-style:normal }
+    figcaption { text-align:center; color:#62708a; margin-top:15px; font-size:13px }
+    .content { max-width:930px; margin:auto; padding:70px 0 }
+    .content + .content,footer { border-top:1px solid var(--line) }
+    h2 { font-size:clamp(26px,3vw,36px); letter-spacing:-.04em; line-height:1.3 }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:36px 65px; margin-top:35px }
+    h3 { display:flex; align-items:center; gap:10px; font-size:19px; margin-bottom:8px }
+    h3 svg { width:23px; height:23px; color:var(--blue) }
+    .content p,ol { color:var(--text); font-size:15px; line-height:1.85 }
+    .content h2 + p { margin-top:16px }
+    ol { padding-left:1.4em; margin:22px 0 }
+    li { padding-left:5px; margin:8px 0 }
+    li::marker { color:var(--blue); font-weight:bold }
+    .checksum { margin-top:18px; padding:19px 22px; background:#f3f6fc; border-radius:14px; font-size:14px; overflow-wrap:anywhere }
+    .checksum code { display:block; font:14px/1.6 ui-monospace,Menlo,monospace; user-select:all; margin-top:5px; color:#334978 }
+    footer { padding:23px 0 35px; font-size:13px }
+    @media (max-width:840px) {
+      .island { width:90% }
+      .menu { visibility:hidden }
+      .grid { gap:30px }
+    }
+    @media (max-width:660px) {
+      header { min-height:62px }
+      nav { gap:15px; font-size:13px }
+      .brand { gap:7px; font-size:18px }
+      .hero { padding:37px 0 29px }
+      h1 { font-size:clamp(22px,7vw,42px); margin:10px 0 14px }
+      .lead { max-width:26em; margin:auto; font-size:15px }
+      .action { flex-direction:column; gap:14px; margin:22px 0 16px }
+      .compat span { display:block }
+      .compat span:before { content:none }
+      .compat,.warning { font-size:13px }
+      .screen { height:245px; border-width:4px; border-radius:18px 18px 0 0 }
+      .widgets .player { display:none }
+      .widgets .calendar { border:0 }
+      .widgets>div { padding:0 3% }
+      .widget-title { padding:0 8px 10px }
+      .island { padding:10px 5px 15px; border-radius:0 0 22px 22px; font-size:12px }
+      .month { font-size:10px; line-height:17px }
+      .note { font-size:11px }
+      .grid { grid-template-columns:1fr; margin-top:24px; gap:24px }
+      .content { padding:40px 0 }
+      .checksum { padding:14px }
+      .checksum code { font-size:13px }
+      footer { gap:12px; flex-wrap:wrap }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="brand"><img alt="" width="32" height="32" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3ClinearGradient%20id=%22g%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%236bd6c4%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%236980f7%22/%3E%3C/linearGradient%3E%3Crect%20fill=%22url%28%23g%29%22%20width=%2264%22%20height=%2264%22%20rx=%2215%22/%3E%3Crect%20x=%228%22%20y=%2218%22%20width=%2248%22%20height=%2228%22%20rx=%229%22%20fill=%22%23101013%22/%3E%3Cpath%20stroke=%22white%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20d=%22M20%2031v2m6-5v8m6-11v14m6-11v8m6-5v2%22/%3E%3C/svg%3E">NestBar</div>
+    <nav aria-label="页面导航"><a href="/software/">软件目录</a><a href="#features">功能</a><a href="#install">安装</a></nav>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="version">NestBar　/　v0.2.0</p>
+      <h1>把常用工具放在 Mac 刘海处</h1>
+      <p class="lead">鼠标移到屏幕顶部，就能翻看月历、随手记下想法，或切换正在播放的歌曲。</p>
+      <div class="action">
+        <a class="download" aria-describedby="compat warning" href="/software/nestbar/NestBar-0.2.0-arm64.dmg" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          下载 DMG · 1.13 MB
+        </a>
+        <a href="#install">安装与 SHA-256 校验 ↓</a>
+      </div>
+      <p id="compat" class="compat">仅支持 Apple Silicon（arm64）<span>macOS 14.0 或更高版本</span></p>
+      <p id="warning" class="warning"><span>未经 Developer ID 签名，未经 Apple 公证。</span><span>Gatekeeper 可能阻止打开。</span></p>
+    </section>
+    <figure>
+      <div class="screen" aria-hidden="true">
+        <svg class="sky" viewBox="0 0 1060 310" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#829ff4"/><stop offset=".48" stop-color="#d7c3fa"/><stop offset=".8" stop-color="#ffd5be"/><stop offset="1" stop-color="#ffedcb"/></linearGradient>
+            <linearGradient id="ridge" x2=".7" y2="1"><stop stop-color="#4969b1"/><stop offset="1" stop-color="#8f8ee1"/></linearGradient>
+            <linearGradient id="peak" x2=".3" y2="1"><stop stop-color="#2e366d"/><stop offset="1" stop-color="#586dc2"/></linearGradient>
+            <radialGradient id="glow"><stop stop-color="#fff3bf"/><stop offset="1" stop-color="#ffd4b3" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path fill="url(#dawn)" d="M0 0h1060v310H0z"/>
+          <ellipse fill="url(#glow)" cx="825" cy="228" rx="280" ry="120"/>
+          <path fill="#fff" opacity=".26" d="m0 128 120 12 102 18L0 136zm1060-20-89 15-95 27 184-36zM575 215l130-14 95 3-62 4z"/>
+          <path fill="#aca0dc" d="M0 198 75 167l32 17 59-20 93 38 33-10 73 28 56-14 92 20 72-14 76 14 51-15 49 10 50 8 108-50 41-2 68-34 32 8v159H0Z"/>
+          <path fill="url(#ridge)" d="M0 127 64 148l70 42 43 8 42 21 60-7 75 23 52-10 102 31 134-16 72 11 78-13 63-20 61 4 67-34 77-18v140H0Z"/>
+          <path fill="#6c76c7" d="M0 179 52 168l56 18 79 43 65-4 60 24 242 30 98-11 114-6 118-29 54 1 79-40 43-17v133H0Z"/>
+          <path fill="url(#peak)" d="M0 171 47 185l75 47 48 4 24 15 44 5 60 27 49 6 198 21H0Zm1060-15-59 35-23 29-67 24-64 7-77 27-124 32h414Z"/>
+          <path fill="#273367" d="M0 241 72 250l79 29 126 31H0zm1060-32-59 33-29 19-99 24-34 25h221Z"/>
+        </svg>
+        <div class="menu"><span>访达　　 文件</span><span><svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 5Q10-2 19 5M4 9Q10 4 16 9M8 13Q10 11 12 13"/></svg>09:41</span></div>
+        <div class="island">
+          <div class="widget-title">
+            <svg width="105" height="18" viewBox="0 0 105 18" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" fill="none">
+              <path stroke="white" d="m1 8 8-6 8 6m-14 0v8h4v-5h4v5h4V8"/>
+              <circle cx="35" cy="7" r="5.5"/><circle cx="35" cy="7" r="2"/><path d="M35 13v3m-4 0h8M58 3h12l3 8v5H55v-5zM55 10h6l1 2h4l1-2h6M85 4h14v12H85z"/><rect x="89" y="1" width="6" height="5" rx="2" fill="#07070a"/>
+            </svg>
+            <span>86%　⚙　✕</span>
+          </div>
+          <div class="widgets">
+            <div class="player"><div class="cover">♫</div><div class="buttons">◀◀ <i>▶</i> ▶▶</div></div>
+            <div class="calendar"><strong>2026 年 12 月</strong><div class="month"><b>日</b><b>一</b><b>二</b><b>三</b><b>四</b><b>五</b><b>六</b><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span class="today">31</span><span></span><span></span></div></div>
+            <div class="note-list"><strong>记事本　＋</strong><div class="note">周末去海边<br>带上相机和三脚架<br>傍晚拍一组日落</div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>面板示意 · 可在设置中开关组件、调整顺序</figcaption>
+    </figure>
+    <section id="features" class="content">
+      <h2>悬停展开，移开收起</h2>
+      <p>没有刘海的显示器也能用。将鼠标停在屏幕顶部中央，或按 Control + Option + 空格。需要保持展开时，点一下图钉。</p>
+      <div class="grid">
+        <article>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>月历与日程</h3>
+          <p>按月浏览日期，点「今天」就能回到当天。连接系统日历后，选中任意一天即可查看日程。</p>
+        </article>
+        <article>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 4H4v16h16v-9M8 16l4-1 10-10-3-3L9 12z"/></svg>纯文本记事本</h3>
+          <p>回车换行，当前页自动保存在本机。点「＋」另起一页，也可以搜索、置顶，或把单条笔记导出到 Apple 备忘录。</p>
+        </article>
+        <article>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3zM3 7V4h7l2 2h7v3"/></svg>文件暂存与快捷启动</h3>
+          <p>把文件、文件夹或链接拖到屏幕顶部，之后拖出或隔空投送。清空暂存不会删除原文件。常用网站和应用可以固定到快捷启动区。</p>
+        </article>
+        <article>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6zM8 12l3 3 5-6"/></svg>剪贴板、音乐与镜子</h3>
+          <p>剪贴板历史默认关闭，开启后仅保存在内存中。可控制 Apple Music 或 Spotify。点左上角的镜子图标，授权后实时预览，收起面板即停止。</p>
+        </article>
+      </div>
+    </section>
+    <section id="install" class="content">
+      <h2>安装与校验</h2>
+      <p>此版本不支持 Intel Mac。DMG 未签名，应用仅有 ad hoc 临时签名，未经 Developer ID 签名和 Apple 公证。若 Gatekeeper 阻止打开，请停止安装并保留系统安全设置。</p>
+      <div class="checksum">
+        <strong>NestBar-0.2.0-arm64.dmg</strong> · 1,129,392 字节 · SHA-256
+        <code id="sha256">0414529e9528a7c955f3376c79ceb25a22ba72ec436ab4480d1380d04acfd39e</code>
+      </div>
+      <ol>
+        <li>如果 DMG 保存在“下载”文件夹，请在终端运行 <code>shasum -a 256 ~/Downloads/NestBar-0.2.0-arm64.dmg</code>。核对结果与上方校验值是否一致。如不一致，请勿打开。</li>
+        <li>双击 DMG，将 NestBar 拖到 Applications（应用程序），然后推出磁盘映像。</li>
+        <li>从“应用程序”打开 NestBar，点菜单栏图标展开面板。若正在运行其他刘海工具，请先退出，避免悬停冲突。</li>
+      </ol>
+      <p>校验值只能帮助核对文件内容，不能验证开发者身份。</p>
+    </section>
+  </main>
+  <footer class="shell"><span>NestBar · 0.2.0（构建 2）</span><a href="/software/">返回软件目录 →</a></footer>
+</body>
+</html>
