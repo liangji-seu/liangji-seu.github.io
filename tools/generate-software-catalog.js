@@ -18,8 +18,8 @@ function validateCatalog(entries) {
   if (!Array.isArray(entries) || entries.length === 0) throw new Error('Software catalog must contain at least one entry');
   const ids = new Set();
   for (const entry of entries) {
-    if (!entry || typeof entry !== 'object' || typeof entry.id !== 'string' || typeof entry.name !== 'string' || typeof entry.summary !== 'string' || typeof entry.description !== 'string' || typeof entry.category !== 'string' || !Array.isArray(entry.platforms) || typeof entry.icon !== 'string' || typeof entry.details !== 'string' || typeof entry.release !== 'string' || typeof entry.repo !== 'string' || !Array.isArray(entry.keywords)) {
-      throw new Error('Every catalog entry needs id, name, summary, description, category, platforms, icon, details, release, repo and keywords');
+    if (!entry || typeof entry !== 'object' || typeof entry.id !== 'string' || typeof entry.name !== 'string' || typeof entry.summary !== 'string' || typeof entry.description !== 'string' || typeof entry.category !== 'string' || !Array.isArray(entry.platforms) || typeof entry.icon !== 'string' || typeof entry.details !== 'string' || typeof entry.release !== 'string' || (entry.repo !== undefined && typeof entry.repo !== 'string') || !Array.isArray(entry.keywords)) {
+      throw new Error('Every catalog entry needs id, name, summary, description, category, platforms, icon, details, release and keywords. The optional repo must be a string');
     }
     if (ids.has(entry.id)) throw new Error(`Duplicate software id: ${entry.id}`);
     ids.add(entry.id);
@@ -50,13 +50,17 @@ function renderCard(entry) {
   const stats = entry.id === 'paper2zh' && entry.downloadStats === 'paper2zh'
     ? '<div class="catalog-download-meter" data-download-meter="paper2zh"><span data-download-count="paper2zh">下载量统计中…</span><small>公开版本安装包累计</small></div>'
     : '';
+  const isDmg = entry.release.startsWith('/') && entry.release.endsWith('.dmg');
+  const releaseLink = isDmg
+    ? `<a class="software-card-release" href="${escapeHtml(entry.release)}" download>下载 DMG <span aria-hidden="true">↓</span></a>`
+    : `<a class="software-card-release" href="${escapeHtml(entry.release)}" rel="noopener">下载 <span aria-hidden="true">↗</span></a>`;
   return `<article class="software-card" data-software-id="${escapeHtml(entry.id)}" data-category="${escapeHtml(entry.category)}" data-search="${escapeHtml(searchText)}">
         <div class="software-card-main">
           <div class="software-card-title"><img src="${escapeHtml(entry.icon)}" alt="" width="44" height="44"><div><h2>${escapeHtml(entry.name)}</h2><p>${escapeHtml(entry.summary)}</p></div></div>
           <p class="software-card-summary">${escapeHtml(entry.description)}</p>
         </div>
         <div class="software-card-meta">${tags}</div>
-        <div class="software-card-footer"><div class="software-card-links"><a class="software-card-detail" href="${escapeHtml(entry.details)}">查看详情 <span aria-hidden="true">→</span></a><a class="software-card-release" href="${escapeHtml(entry.release)}" rel="noopener">下载 <span aria-hidden="true">↗</span></a></div>${stats}</div>
+        <div class="software-card-footer"><div class="software-card-links"><a class="software-card-detail" href="${escapeHtml(entry.details)}">查看详情 <span aria-hidden="true">→</span></a>${releaseLink}</div>${stats}</div>
       </article>`;
 }
 
