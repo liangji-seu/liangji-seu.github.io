@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faff">
-  <meta name="description" content="NestBar 0.2.0 是 Mac 屏幕顶部的快捷面板，可查看月历、记录想法、控制音乐和暂存文件。适用于 Apple Silicon（arm64），需要 macOS 14.0 或更高版本。">
+  <meta name="description" content="NestBar 0.2.1 是 Mac 屏幕顶部的快捷面板，可查看月历、记录想法、控制音乐和暂存文件。适用于 Apple Silicon（arm64），需要 macOS 14.0 或更高版本。">
   <link rel="canonical" href="https://liangji-seu.github.io/software/nestbar/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3ClinearGradient%20id=%22g%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%236bd6c4%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%236980f7%22/%3E%3C/linearGradient%3E%3Crect%20fill=%22url%28%23g%29%22%20width=%2264%22%20height=%2264%22%20rx=%2215%22/%3E%3Crect%20x=%228%22%20y=%2218%22%20width=%2248%22%20height=%2228%22%20rx=%229%22%20fill=%22%23101013%22/%3E%3Cpath%20stroke=%22white%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20d=%22M20%2031v2m6-5v8m6-11v14m6-11v8m6-5v2%22/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NestBar · Mac 刘海快捷面板">
   <meta property="og:url" content="https://liangji-seu.github.io/software/nestbar/">
-  <meta property="og:description" content="把鼠标移到屏幕顶部，查看日程、随手记下想法或切换歌曲。">
-  <title>NestBar 0.2.0 · Mac 刘海快捷面板</title>
+  <meta property="og:description" content="单击刘海，查看日程、随手记下想法或切换歌曲。点面板外即可收起。">
+  <title>NestBar 0.2.1 · Mac 刘海快捷面板</title>
   <style>
     :root { color-scheme: light; --ink:#151d35; --text:#485876; --blue:#3159d6; --line:#dce3f1 }
     * { box-sizing:border-box }
@@ -118,11 +118,11 @@
   </header>
   <main class="shell">
     <section class="hero">
-      <p class="version">NestBar　/　v0.2.0</p>
+      <p class="version">NestBar　/　v0.2.1</p>
       <h1>把常用工具放在 Mac 刘海处</h1>
-      <p class="lead">鼠标移到屏幕顶部，就能翻看月历、随手记下想法，或切换正在播放的歌曲。</p>
+      <p class="lead">单击刘海，就能翻看月历、随手记下想法，或切换正在播放的歌曲。</p>
       <div class="action">
-        <a class="download" aria-describedby="compat warning" href="/software/nestbar/NestBar-0.2.0-arm64.dmg" download>
+        <a class="download" aria-describedby="compat warning" href="/software/nestbar/NestBar-0.2.1-arm64.dmg" download>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           下载 DMG · 1.13 MB
         </a>
@@ -168,8 +168,8 @@
       <figcaption>面板示意 · 可在设置中开关组件、调整顺序</figcaption>
     </figure>
     <section id="features" class="content">
-      <h2>悬停展开，移开收起</h2>
-      <p>没有刘海的显示器也能用。将鼠标停在屏幕顶部中央，或按 Control + Option + 空格。需要保持展开时，点一下图钉。</p>
+      <h2>单击刘海展开，点击面板外收起</h2>
+      <p>鼠标经过刘海或移出面板时，面板保持原状。没有刘海的显示器可以单击屏幕顶部中央。按 Control + Option + 空格也能开合面板。点一下图钉，切换到其他应用时面板仍会展开。</p>
       <div class="grid">
         <article>
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>月历与日程</h3>
@@ -193,17 +193,17 @@
       <h2>安装与校验</h2>
       <p>此版本不支持 Intel Mac。DMG 未签名，应用仅有 ad hoc 临时签名，未经 Developer ID 签名和 Apple 公证。若 Gatekeeper 阻止打开，请停止安装并保留系统安全设置。</p>
       <div class="checksum">
-        <strong>NestBar-0.2.0-arm64.dmg</strong> · 1,129,392 字节 · SHA-256
-        <code id="sha256">0414529e9528a7c955f3376c79ceb25a22ba72ec436ab4480d1380d04acfd39e</code>
+        <strong>NestBar-0.2.1-arm64.dmg</strong> · 1,125,137 字节 · SHA-256
+        <code id="sha256">5a8e9c386a0ccf33d134b422ef21124aa335d4553a4da9c39d17d57c07b9405f</code>
       </div>
       <ol>
-        <li>如果 DMG 保存在“下载”文件夹，请在终端运行 <code>shasum -a 256 ~/Downloads/NestBar-0.2.0-arm64.dmg</code>。核对结果与上方校验值是否一致。如不一致，请勿打开。</li>
+        <li>如果 DMG 保存在“下载”文件夹，请在终端运行 <code>shasum -a 256 ~/Downloads/NestBar-0.2.1-arm64.dmg</code>。核对结果与上方校验值是否一致。如不一致，请勿打开。</li>
         <li>双击 DMG，将 NestBar 拖到 Applications（应用程序），然后推出磁盘映像。</li>
-        <li>从“应用程序”打开 NestBar，点菜单栏图标展开面板。若正在运行其他刘海工具，请先退出，避免悬停冲突。</li>
+        <li>从“应用程序”打开 NestBar，单击刘海或菜单栏图标展开面板。若 NotchNest 正在运行，请先退出它，以启用顶部点击区域。</li>
       </ol>
       <p>校验值只能帮助核对文件内容，不能验证开发者身份。</p>
     </section>
   </main>
-  <footer class="shell"><span>NestBar · 0.2.0（构建 2）</span><a href="/software/">返回软件目录 →</a></footer>
+  <footer class="shell"><span>NestBar · 0.2.1（构建 3）</span><a href="/software/">返回软件目录 →</a></footer>
 </body>
 </html>
